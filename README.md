@@ -6,7 +6,7 @@ Research code and numerical inputs for applying the **Effective Critical Plane (
 
 The implementation considers **Mode I and Mode III**, with **Fatemi–Socie (FS), Findley (FI), and Smith–Watson–Topper (SWT)** parameters. It includes calibration of the material control radius and fatigue master curves, followed by independent fatigue-life prediction for additional welded-joint geometries.
 
-> **Reproducibility status:** The six supplied scripts, six criterion-dependent equivalent-radius coefficient tables, and reduced FE/experimental inputs are included. The complete FE meshes and the original published calibration settings are not included, so this release supports the calibration and prediction workflows but is not independently verified to reproduce every published numerical result. See [Reproducibility notes](docs/REPRODUCIBILITY.md).
+> **Reproducibility status:** The six supplied scripts, six criterion-dependent equivalent-radius coefficient tables, and reduced FE/experimental inputs are included. The complete FE meshes are not included. The published calibration is available [on Zenodo](https://doi.org/10.5281/zenodo.23501052), but refitting the inputs in this repository does not return its coefficients exactly (see [Step 2](#step-2-run-calibration)). See [Reproducibility notes](docs/REPRODUCIBILITY.md).
 
 ## Contents
 
@@ -51,6 +51,16 @@ python scripts/calibrate_swt.py --root data/calibration --outdir results/calibra
 
 > **Note:** the calibration scripts as supplied use a global Mode I PS/PE choice. The publication describes geometry-specific assignments. The commands above are **illustrative**, not claimed to exactly replicate the published calibration. See the reproducibility notes for this distinction.
 
+The published calibration ([10.5281/zenodo.23501052](https://doi.org/10.5281/zenodo.23501052)) gives, for the master curve `Q = A * Nf^b` (`Nf` in cycles):
+
+| Criterion | k | r_c [mm] | A | b |
+|:--|--:|--:|--:|--:|
+| FS | 0.5 | 0.0435 | 0.1351 | -0.2733 |
+| FI | 0.1 | 0.0731 | 5902 MPa | -0.2462 |
+| SWT | – | 0.0591 | 492.0 MPa | -0.4249 |
+
+The Findley command above uses `--kF 0.30`; the published value is 0.1. With the published k and radius scan and global plane strain, the scripts return the same r_c for FI and SWT (0.0411 mm for FS), but different curve coefficients: for FI, for example, A = 6513 MPa and b = -0.2531. See the [full comparison](docs/REPRODUCIBILITY.md#comparison-with-the-published-calibration).
+
 Outputs include an optimum control radius, master-curve fit definitions, diagnostic plots, and per-test results. The script defaults for CP constants and confidence bands must be checked against the paper before drawing numerical conclusions.
 
 ## Step 3. Run independent prediction
@@ -67,14 +77,28 @@ python scripts/predict_swt.py --root data/validation --calibdir ../../results/ca
 
 ## Reuse and citation
 
-When using these scripts or data, cite the associated research article (complete bibliographic record/DOI to be added after publication) and acknowledge the original experimental datasets as described in that article.
+When using these scripts or data, cite the associated research article and acknowledge the original experimental datasets as described in it:
+
+> A. Chiocca, M. Sgamma, F. Frendo, "A process volume based approach for applying critical plane fatigue criteria in presence of sharp notches", *International Journal of Fatigue*, 217, 110109, 2026. https://doi.org/10.1016/j.ijfatigue.2026.110109
+
+```bibtex
+@article{Chiocca2026SharpECP,
+  author  = {Chiocca, Andrea and Sgamma, Michele and Frendo, Francesco},
+  title   = {A process volume based approach for applying critical plane fatigue criteria in presence of sharp notches},
+  journal = {International Journal of Fatigue},
+  volume  = {217},
+  pages   = {110109},
+  year    = {2026},
+  doi     = {10.1016/j.ijfatigue.2026.110109}
+}
+```
 
 Software is provided under the [MIT License](LICENSE). The software license **does not transfer ownership or reuse rights** for experimental measurements extracted from third-party studies. Verify the original sources and redistribution rights before further reuse.
 
 ## Related resources
 
 - [Previous ECP research code](https://github.com/achiocca1/ECP), implementing related post-processing workflows.
-- [Research data record for sharp-notch fatigue](https://doi.org/10.5281/zenodo.21875885), currently access-restricted. Confirm data sharing permissions and update this repository's data-availability statement before public release.
+- [Published calibration dataset](https://doi.org/10.5281/zenodo.23501052) (v1.0.1, open access, CC BY 4.0): control radii, k values, master curves with their bounds, and the complete parameter sweeps. It does not contain test-level experimental data or finite-element models.
 
 ## Scope
 

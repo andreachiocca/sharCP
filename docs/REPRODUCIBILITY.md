@@ -34,7 +34,24 @@ The first column is the notch half-opening angle in degrees. The following colum
 3. The supplied implementation addresses Mode I and Mode III analytical mappings with linear elasticity and proportional loading. Mode II, mixed mode and non-proportional history support are not established.
 4. Calibration and validation may rely on historical source data and different fatigue-life stopping definitions. Interpret any pooled fatigue-life statistics accordingly.
 5. FE node CSVs in this repository are deliberately reduced. They are sufficient to exercise the scripts' current hotspot-selection code but **not** to audit stresses along the weld, rerun FE, change the node-selection method, or recover the full FE field.
-6. **The full numerical results published in the article have not been independently regenerated with this package**, because the original run parameters and complete FE data are not supplied. Do not advertise exact numerical reproduction until an end-to-end run is completed with the same source files and settings.
+6. **The full numerical results published in the article have not been independently regenerated with this package**, because the per-geometry PS/PE assignments and complete FE data are not supplied. The published parameters are available (see below), but a refit of these inputs does not return them exactly. Do not advertise exact numerical reproduction until an end-to-end run is completed with the same source files and settings.
+
+## Comparison with the published calibration
+
+The calibration published with the [article](https://doi.org/10.1016/j.ijfatigue.2026.110109) is available as an open dataset, [10.5281/zenodo.23501052](https://doi.org/10.5281/zenodo.23501052): control radii, k values, master curves and complete parameter sweeps.
+
+The calibration scripts were rerun on the inputs of this repository (commit `e87d01d`) with the published k, the published radius scan (500 values) and **global plane strain** in Mode I. The master curve is `Q = A * Nf^b`; `s` is the standard deviation of ln(Q).
+
+| Criterion | k | | r_c [mm] | A | b | s |
+|:--|--:|:--|--:|--:|--:|--:|
+| FS | 0.5 | published | 0.0435 | 0.1351 | -0.2733 | 0.3178 |
+| | | rerun | 0.0411 | 0.1570 | -0.2821 | 0.3189 |
+| FI | 0.1 | published | 0.0731 | 5902 MPa | -0.2462 | 0.2572 |
+| | | rerun | 0.0731 | 6513 MPa | -0.2531 | 0.2603 |
+| SWT | – | published | 0.0591 | 492.0 MPa | -0.4249 | 0.5341 |
+| | | rerun | 0.0591 | 348.7 MPa | -0.4027 | 0.5395 |
+
+At the published radii, no assignment of plane stress or plane strain by calibration series (all combinations tested) returns the published A, b and s. The cause of the residual difference has not been identified. Use the published coefficients, not a refit, when comparing with the article.
 
 ## Full-source archives
 
