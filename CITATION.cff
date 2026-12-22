@@ -7,3 +7,34 @@ authors:
     given-names: Andrea
 repository-code: https://github.com/andreachiocca/sharCP
 abstract: "Python routines for calibration and independent prediction using the ECP approach for sharp welded notches under Mode I and Mode III loading."
+license: MIT
+preferred-citation:
+  type: article
+  title: "A process volume based approach for applying critical plane fatigue criteria in presence of sharp notches"
+  authors:
+    - family-names: Chiocca
+      given-names: Andrea
+    - family-names: Sgamma
+      given-names: Michele
+    - family-names: Frendo
+      given-names: Francesco
+  journal: "International Journal of Fatigue"
+  volume: 217
+  start: "110109"
+  year: 2026
+  doi: 10.1016/j.ijfatigue.2026.110109
+references:
+  - type: data
+    title: "Dataset for: \"Fatigue assessment of sharp notches under Mode I and Mode III loading by means of a process volume based critical plane approach\""
+    authors:
+      - family-names: Chiocca
+        given-names: Andrea
+      - family-names: Sgamma
+        given-names: Michele
+      - family-names: Frendo
+        given-names: Francesco
+    version: v1.0.1
+    date-released: 2026-10-20
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.23501052

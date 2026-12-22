@@ -59,7 +59,7 @@ The published calibration ([10.5281/zenodo.23501052](https://doi.org/10.5281/zen
 | FI | 0.1 | 0.0731 | 5902 MPa | -0.2462 |
 | SWT | – | 0.0591 | 492.0 MPa | -0.4249 |
 
-The Findley command above uses `--kF 0.30`; the published value is 0.1. With the published k and radius scan and global plane strain, the scripts return the same r_c for FI and SWT (0.0411 mm for FS), but different curve coefficients: for FI, for example, A = 6513 MPa and b = -0.2531.
+The Findley command above uses `--kF 0.30`; the published value is 0.1. With the published k and radius scan and global plane strain, the scripts return the same r_c for FI and SWT (0.0411 mm for FS), but different curve coefficients: for FI, for example, A = 6513 MPa and b = -0.2531. See the [full comparison](docs/REPRODUCIBILITY.md#comparison-with-the-published-calibration).
 
 Outputs include an optimum control radius, master-curve fit definitions, diagnostic plots, and per-test results. The script defaults for CP constants and confidence bands must be checked against the paper before drawing numerical conclusions.
 
